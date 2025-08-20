@@ -1,0 +1,649 @@
+/* Mejoras de UI para Firestore JSON Uploader */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f6fb;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --accent-color: #2563eb;
+  --accent-hover: #1e40af;
+  --editor-bg: #1e1e1e;
+  --editor-text: #d4d4d4;
+  --shadow: rgba(0,0,0,0.10);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --border-color: #374151;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --editor-bg: #0d1117;
+  --editor-text: #e6edf3;
+  --shadow: rgba(0,0,0,0.25);
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-switch-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.theme-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.theme-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--border-color);
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--bg-primary);
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+input:checked + .slider:before {
+  background-color: #ffffff;
+}
+
+[data-theme="dark"] .light-label {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] .dark-label {
+  color: var(--accent-color);
+}
+
+[data-theme="light"] .light-label {
+  color: var(--accent-color);
+}
+
+[data-theme="light"] .dark-label {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Emulator Switch */
+.emulator-switch-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.emulator-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.emulator-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.emulator-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.connection-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  background: var(--accent-color);
+  color: white;
+}
+
+.emulator-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  align-self: center;
+}
+
+.emulator-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.emulator-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--border-color);
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.emulator-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--bg-primary);
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .emulator-slider {
+  background-color: var(--accent-color);
+}
+
+input:checked + .emulator-slider:before {
+  transform: translateX(26px);
+}
+
+.emulator-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.emulator-label-text {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+#emulatorToggle:checked ~ .emulator-labels #emulatorLabel {
+  color: var(--accent-color);
+}
+
+#emulatorToggle:not(:checked) ~ .emulator-labels #realLabel {
+  color: var(--accent-color);
+}
+
+[data-theme="light"] .dark-label {
+  opacity: 0.4;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-primary);
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  transition: background-color 0.3s ease;
+}
+.grid-2col {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.form-col, .preview-col {
+  flex: 1 1 0;
+  min-width: 320px;
+}
+.sidebar {
+  flex: 0 0 350px;
+  border-right: 1px solid var(--border-color);
+  padding: 32px;
+  background: var(--bg-primary);
+  overflow-y: auto;
+}
+.main-editor {
+  flex: 1;
+  padding: 32px;
+  background: var(--bg-primary);
+  overflow-y: auto;
+}
+h1 {
+  text-align: center;
+  color: var(--accent-color);
+  margin-bottom: 0;
+  margin-top: 0;
+}
+form {
+  margin-bottom: 24px;
+}
+input, textarea, .editor-wrapper {
+  width: 100%;
+  margin: 8px 0 16px 0;
+  font-size: 1em;
+}
+input, textarea {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color 0.3s ease;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+label {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 8px;
+  display: block;
+}
+button {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+button:hover {
+  background: var(--accent-hover);
+}
+#result {
+  margin-top: 16px;
+  font-size: 1em;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+/* Consola de logs */
+.console-container {
+  margin-top: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.console-title {
+  font-family: 'Fira Code', 'Consolas', monospace;
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--editor-text);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.clear-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.console-logs {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--bg-primary);
+}
+
+.log-entry {
+  display: flex;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  word-wrap: break-word;
+}
+
+.log-timestamp {
+  color: var(--text-secondary);
+  margin-right: 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.log-message {
+  flex: 1;
+}
+
+.log-info {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border-left: 3px solid #3b82f6;
+}
+
+.log-success {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border-left: 3px solid #22c55e;
+}
+
+.log-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-left: 3px solid #ef4444;
+}
+
+.log-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border-left: 3px solid #f59e0b;
+}
+.code-editor {
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  border-radius: 6px;
+  min-height: 400px;
+  max-height: 600px;
+  overflow: auto;
+  font-family: 'Fira Code', 'Consolas', 'Menlo', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+.code-editor:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+.code-editor:empty:before {
+  content: attr(data-placeholder);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.placeholder {
+  color: var(--text-secondary);
+  font-style: italic;
+  pointer-events: none;
+}
+.editor-wrapper {
+  background: #18181b;
+  color: #f4f4f5;
+  border-radius: 6px;
+  min-height: 120px;
+  max-height: 260px;
+  overflow: auto;
+  font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
+  font-size: 1.05em;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #27272a;
+}
+.code-area:focus {
+  outline: 2px solid #2563eb;
+}
+.preview-box {
+  background: #f3f4f6;
+  border-radius: 6px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow: auto;
+  font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
+  font-size: 1.05em;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  color: #18181b;
+  white-space: pre-wrap;
+}
+.key { color: #9cdcfe; }
+.string { color: #ce9178; }
+.number { color: #b5cea8; }
+.boolean { color: #569cd6; }
+.null { color: #569cd6; }
+@media (max-width: 1200px) {
+  .grid-2col { flex-direction: column; gap: 0; }
+  .sidebar, .main-editor { padding: 0; border: none; flex: none; }
+  .container { max-width: 95%; }
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 10% auto;
+  padding: 24px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal h3 {
+  margin-top: 0;
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-body {
+  margin: 20px 0;
+}
+
+.info-section {
+  margin: 12px 0;
+  padding: 8px 0;
+}
+
+.info-section strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.highlight {
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--accent-color);
+  border: 1px solid var(--border-color);
+}
+
+.data-preview {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  max-height: 200px;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-cancel, .btn-confirm {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-cancel:hover {
+  background: var(--border-color);
+}
+
+.btn-confirm {
+  background: var(--accent-color);
+  color: white;
+}
+
+.btn-confirm:hover {
+  background: var(--accent-hover);
+}
+
+.btn-confirm:hover {
+  background: #1e40af;
+}

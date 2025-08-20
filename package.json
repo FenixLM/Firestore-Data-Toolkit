@@ -1,0 +1,15 @@
+{
+  "name": "firestore-json-uploader",
+  "version": "1.0.0",
+  "description": "Web app para subir JSON a Firestore con credenciales y colección configurables.",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "firebase": "^10.7.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

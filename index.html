@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firestore JSON Uploader</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  </head>
+  <body>
+    <div class="container grid-2col">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Firestore JSON Uploader</h1>
+
+          <!-- Theme toggle integrado en el sidebar -->
+          <div class="theme-switch-container">
+            <span class="theme-label light-label">
+              <i data-lucide="sun" class="theme-icon"></i>
+              Light
+            </span>
+            <label class="theme-switch">
+              <input type="checkbox" id="themeToggle" />
+              <span class="slider"></span>
+            </label>
+            <span class="theme-label dark-label">
+              <i data-lucide="moon" class="theme-icon"></i>
+              Dark
+            </span>
+          </div>
+        </div>
+
+        <form id="data-form">
+          <label for="collection">Ruta de la colección</label>
+          <input
+            type="text"
+            id="collection"
+            placeholder="Ej: usuarios, usuarios/1234/posts"
+            required
+          />
+          <label for="docId">ID del documento (opcional)</label>
+          <input type="text" id="docId" placeholder="Ej: 1234" />
+          <button type="submit">Guardar en Firestore</button>
+        </form>
+
+        <!-- Toggle para modo Emulador -->
+        <div class="emulator-switch-container">
+          <div class="emulator-info">
+            <span class="emulator-label">
+              <i data-lucide="server" class="emulator-icon"></i>
+              Modo de conexión
+            </span>
+            <div class="connection-status" id="connectionStatus">
+              🔧 Emulador
+            </div>
+          </div>
+          <label class="emulator-switch">
+            <input type="checkbox" id="emulatorToggle" checked />
+            <span class="emulator-slider"></span>
+          </label>
+          <div class="emulator-labels">
+            <span class="emulator-label-text" id="realLabel">Firebase</span>
+            <span class="emulator-label-text" id="emulatorLabel">Emulador</span>
+          </div>
+        </div>
+
+        <!-- Consola de logs -->
+        <div class="console-container">
+          <div class="console-header">
+            <span class="console-title">📋 Logs de Actividad</span>
+            <button id="clearLogs" class="clear-btn" title="Limpiar logs">
+              🗑️
+            </button>
+          </div>
+          <div id="console" class="console-logs"></div>
+        </div>
+      </aside>
+
+      <main class="main-editor">
+        <label for="editor">Objeto JS/JSON a guardar</label>
+        <div
+          id="editor"
+          class="code-editor"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Escribe tu objeto JS/JSON aquí..."
+        ></div>
+      </main>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="confirmModal" class="modal">
+      <div class="modal-content">
+        <h3>Confirmar inserción en Firestore</h3>
+        <div class="modal-body">
+          <p>Estás a punto de insertar datos en:</p>
+          <div class="info-section">
+            <strong>Colección:</strong>
+            <span id="modalCollection" class="highlight"></span>
+          </div>
+          <div class="info-section">
+            <strong>ID del documento:</strong>
+            <span id="modalDocId" class="highlight"></span>
+          </div>
+          <div class="info-section">
+            <strong>Datos a insertar:</strong>
+            <pre id="modalData" class="data-preview"></pre>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn-cancel">
+            Cancelar
+          </button>
+          <button type="button" id="confirmBtn" class="btn-confirm">
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebaseConfig.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
